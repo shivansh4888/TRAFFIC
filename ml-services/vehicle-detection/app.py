@@ -4,14 +4,12 @@ from kafka_producer import send_detection
 
 print("🚗 Vehicle Detection Service Started")
 
-FRAME_SKIP = 10   # process 1 out of every 10 frames
+FRAME_SKIP = 1
 frame_count = 0
 
 for meta, frame in consume_frames():
     frame_count += 1
-
-    if frame_count % FRAME_SKIP != 0:
-        continue   # skip frame
+    print("📥 Frame received:", frame_count)
 
     detections = detect_vehicles(frame)
 
